@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DevForge · 自主 AI 软件工程师 · 在线演示</title>
+<meta name="description" content="DevForge：自主 AI 软件工程师。在线体验从 Issue 到 PR 的完整工作流：规划、读码、改多文件、跑测试、失败自愈。" />
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">DF</span>
+    <div>
+      <h1>码匠 DevForge</h1>
+      <p>自主 AI 软件工程师 · 可本地运行 · 可审计</p>
+    </div>
+  </div>
+  <nav>
+    <a href="https://github.com/ktsunhim-lab/devforge-agent" target="_blank" rel="noopener">GitHub 仓库</a>
+    <a href="https://github.com/ktsunhim-lab/devforge-agent/blob/main/DEPLOY.md" target="_blank" rel="noopener">部署教程</a>
+    <a href="https://github.com/ktsunhim-lab/devforge-agent/blob/main/PRODUCT.md" target="_blank" rel="noopener">产品说明</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="panel input">
+    <div class="panel-head">
+      <h2>任务</h2>
+      <span class="tag">交互演示 · 本地模拟</span>
+    </div>
+    <label class="field">
+      <span>目标仓库</span>
+      <input id="repo" value="/tmp/demo-project" spellcheck="false" />
+    </label>
+    <label class="field">
+      <span>给 Agent 的需求</span>
+      <textarea id="task" rows="5" spellcheck="false">运行测试，修复所有失败用例，并为修复补充断言。</textarea>
+    </label>
+    <div class="chips" id="chips">
+      <button data-k="fix-test">修复失败的测试</button>
+      <button data-k="feature">新增 --json 输出</button>
+      <button data-k="lint">修复 CI lint</button>
+    </div>
+    <div class="field row">
+      <span>决策模型</span>
+      <select id="model">
+        <option>DeepSeek-V4.1-Flash-1017</option>
+        <option>GLM-5.3</option>
+        <option>Qwen3-Coder</option>
+        <option>本地 vLLM / 任意 OpenAI 兼容</option>
+      </select>
+    </div>
+    <div class="actions">
+      <button id="run" class="primary">▶ 运行 Agent</button>
+      <button id="reset" class="ghost">重置</button>
+    </div>
+    <p class="hint">
+      演示在浏览器内回放一次真实运行的完整 trace，不执行命令、不改你的文件、不需要 API Key。
+      真实运行请看 <a href="https://github.com/ktsunhim-lab/devforge-agent/blob/main/DEPLOY.md" target="_blank" rel="noopener">DEPLOY.md</a>。
+    </p>
+  </section>
+
+  <section class="panel output">
+    <div class="panel-head">
+      <h2>执行</h2>
+      <span id="status" class="status idle">待运行</span>
+    </div>
+    <div class="meta">
+      <span>run_id <b id="runid">—</b></span>
+      <span>steps <b id="steps">0</b></span>
+      <span>model <b id="modelLabel">—</b></span>
+    </div>
+    <div id="log" class="log">
+      <div class="empty">点击「运行 Agent」开始。你会看到：规划 → 工具调用 → 观察结果 → 失败自愈 → 交付。</div>
+    </div>
+  </section>
+</main>
+
+<section class="wrap">
+  <div class="cards">
+    <article>
+      <h3>它做什么</h3>
+      <p>读需求、扫仓库、改多文件、跑测试、修失败，最后给出可审阅的 diff 与 PR 描述。</p>
+    </article>
+    <article>
+      <h3>为什么可信</h3>
+      <p>路径沙箱、危险命令默认拒绝、密钥只走环境变量、每一步写 trace，失败可回放。</p>
+    </article>
+    <article>
+      <h3>怎么接</h3>
+      <p>CLI 一条命令，或 <code>serve</code> 起 HTTP + SSE，接自己的前端、IM 或 CI。</p>
+    </article>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>DevForge v0.1 · MIT</span>
+  <span>在线页为工作流模拟；真实 Agent 需按部署教程本地启动。</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
